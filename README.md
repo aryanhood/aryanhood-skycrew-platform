@@ -4,7 +4,13 @@ An AI system that plans drone missions from plain English, checks them against s
 
 ![SkyCrew mission demo](https://raw.githubusercontent.com/aryanhood/skycrew/main/docs/demo.gif)
 
-## Architecture
+## Dashboard
+
+![Dynamic Envelope dashboard](https://raw.githubusercontent.com/aryanhood/droneoperations-agent/e9177e7/assets/screenshots/02_dynamic_envelope_map.png)
+
+## How the three parts work together
+
+The platform joins three separate tools into one system. SkyCrew is the brain: it reads safety rules, plans the route, asks a person before any risky flight, and flies the simulator. Dynamic Envelope (`droneoperations-agent`) is the reflexes: while the drone is in the air, it keeps a moving safety box around the drone and watches for obstacles. AerialVLM (`aerial-vlm`) is the eyes: it reads camera photos and counts people, vehicles and two-wheelers in strict JSON.
 
 ```mermaid
 flowchart LR

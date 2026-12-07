@@ -24,7 +24,7 @@ flowchart LR
   Hitl --> Exec["SkyCrew Flight Executor"]
   Exec --> Px4["PX4 Simulator"]
   Px4 --> Exec
-  Exec --> Daa["droneoperations-agent (Obstacle Avoidance)"]
+  Exec --> Daa["drone-agent (Obstacle Avoidance)"]
   Daa --> Exec
   Exec --> Vis["SkyCrew Vision Step"]
   Vis --> Vlm["aerial-vlm (Vision Model)"]
@@ -40,14 +40,14 @@ flowchart LR
 |---|---|---|
 | [aryanhood/skycrew](https://github.com/aryanhood/skycrew) | Plans missions from safety procedures, enforces fixed flight rules, waits for human approval, and flies PX4. | 85.28 m flight on AWS PX4, 96.0% on 100 safety procedure questions |
 | [aryanhood/aerial-vlm](https://github.com/aryanhood/aerial-vlm) | Fine-tuned vision model that reads a drone photo and returns strict JSON counts of people, vehicles and two-wheelers. | 100.00% valid JSON across 36 VisDrone images (40.03 total MAE) |
-| [aryanhood/droneoperations-agent](https://github.com/aryanhood/droneoperations-agent) | Keeps a moving 40 m safety box around the drone, predicts collisions, and picks safe avoidance moves. | 100 evaluations in under 0.5 s, 5 of 5 tests pass |
+| [aryanhood/drone-agent](https://github.com/aryanhood/drone-agent) | Keeps a moving 40 m safety box around the drone, predicts collisions, and picks safe avoidance moves. | 100 evaluations in under 0.5 s, 5 of 5 tests pass |
 
 ## How a Mission Runs
 
 1. An operator writes a plain English mission request.
 2. The Planner searches 65 aviation safety procedures in Pinecone and proposes waypoints.
 3. Fixed Python rules check altitude, geofence, no-fly zones, battery and wind, and pause risky flights for a yes or no from a person.
-4. The Executor flies the approved route in the PX4 simulator while checking live obstacle tracks through `droneoperations-agent`, holding or returning home if a hazard appears.
+4. The Executor flies the approved route in the PX4 simulator while checking live obstacle tracks through `drone-agent`, holding or returning home if a hazard appears.
 5. The Vision step inspects aerial frames through Gemini or `aerial-vlm`, saves the summary to Pinecone, and logs the full run in LangSmith.
 
 ## Built with

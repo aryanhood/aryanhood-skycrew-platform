@@ -1,84 +1,83 @@
 # SkyCrew Platform
 
-**Autonomous Drone-in-a-Box Operations built for real human operators and fleet managers.**
+**Applied AI for Autonomous Drone-in-a-Box Operations — built for real field physics, real aviation laws, and real human teams.**
 
-When a perimeter sensor trips at 2:14 AM at a petrochemical terminal, your shift operator shouldn't be typing sentences into a chatbot or staring at GPU memory graphs. They need eyes on the fence in seconds, automatic airspace deconfliction around cranes and aircraft, a safe alternate landing pad if a dock lid jams mid-flight, and an incident brief pushed straight to Security—with every decision signed onto a regulator-ready audit chain.
+Running autonomous drones at a 2.4 km² **Rajasthan desert solar park** (48°C heat, Thar dust storms, DGCA Yellow-zone DigitalSky clearances, IEC TS 62446-3 thermal inspection, SAP PM work orders) or a 24/7 **European petrochemical terminal** (EASA SORA airspace, crane NFZs, security alarm dispatch) is not a chatbot demo. **SkyCrew Platform** puts AI agents to work *behind* calm, zero-jargon human controls—backed by deterministic aviation safety, real regulatory compliance gates, harsh-environment dock physics, multi-battery grid execution, and live fleet scheduling.
 
-**SkyCrew Platform** puts AI agents to work *behind* calm, zero-jargon human controls—for both the **24/7 Shift Operator** and the **Chief Pilot / Fleet Admin**.
-
-> **Repository role:** This repository is the **README-only product & architecture hub** for the SkyCrew Platform. All source code, automated test suites, Docker stacks, Terraform configs, and CI pipelines live in the four focused repositories below.
+> **Repository role:** This repository is the **README-only product & architecture hub** for the SkyCrew Platform. All production source code, automated test suites (**230 passing tests**), Docker stacks, Terraform configs, and CI pipelines live in the four focused repositories below.
 
 ---
 
-## Built for Both Humans in the Loop
+## Multi-Industry Live Product Walkthrough
 
-### 1. Calm, Zero-Friction Live Operations (`Shift Operator`)
-- **Multi-Dock Fleet Health (`3/3 Ready`):** Monitor Dock 1, Dock 2, and Dock 3 at a glance (lid state, battery, wind, RTK, comms heartbeat). Unhealthy docks deterministically block unsafe launches before arming.
-- **Zero-Friction Dispatch:** Click anywhere on the real Esri satellite map to send a drone directly to that point, launch one-click approved patrols, or let site alarm rules auto-dispatch—with an optional collapsible AI Assistant for ad-hoc requests and SOP questions.
-- **Aviation-Grade Emergency Controls:** Unmistakable **`HOVER`**, **`RTH`**, and **`DIVERT`** controls always accessible at the top-right.
-- **Actionable Incident Triage & Change Detection:** Plain-English severity (`CLEAR` / `ADVISORY` / `CRITICAL`), patrol-over-patrol occupancy delta (*"What changed since last patrol?"*), one-click `Confirm Incident` / `False Alarm` / `Send Alert` (Slack, MS Teams, ServiceNow, VMS webhook), and a print-ready **Flight & Incident Report (PDF)**.
+### 1. Utility-Scale Solar O&M — Bhadla Solar Park, Rajasthan (`IEC TS 62446-3` + `DGCA India`)
+Real Esri satellite imagery of solar arrays with **3 surveyed GPS docks**, `Alt Pad (RALP)`, `HV Switchyard 220kV NFZ`, live per-dock desert telemetry (`SoC 92%`, `Temp 38°C`, `Irr 860 W/m²`, `PM10 110`), **DGCA YELLOW · DigitalSky PA Verified** badge, a multi-battery **Lawnmower Thermal Grid** (`25 m AGL`, `2.2 cm/px GSD`, `Leg 1/3 Complete — Resume Leg 2`), and **IEC TS 62446-3 Solar Thermal Triage** (`Class 3 Hotspot Bypass Diode · ΔT 24.8°C`) creating an **SAP PM CMMS work order** in one click.
 
-![SkyCrew Live Operations Satellite Map](assets/map_satellite_overview.png)
+![Bhadla Solar Park Rajasthan Multi-Dock Thermal Grid](assets/map_bhadla_solar_grid.png)
 
-### 2. Automatic Mid-Flight Diversion to Alternate Landing Pad (RALP)
-What happens if the home dock lid jams while the drone is already airborne? Returning to a jammed dock is catastrophic. SkyCrew continuously monitors dock state and automatically computes a wind-aware, NFZ-safe route to the surveyed **`Alt Pad (RALP)`**, tagging training exercises clearly as `[DRILL]` so operators never confuse drills with real emergencies.
+### 2. Regulator-Ready Compliance & Mandatory Digital Logbook (`Fleet Admin` · PIN-Authenticated)
+Even the fleet admin is a human—not a DevOps debugger. Switching to `Chief Pilot` or `Fleet Admin` requires real HMAC-SHA256 PIN sign-in and surfaces every legal preflight requirement in plain English:
+- **Airspace Preflight Gate:** DGCA India Green/Yellow/Red + DigitalSky PA Ref (`DS-PA-RJ-2026-8841`), FAA Part 108/LAANC, EASA SORA, or CAAS Permit—deterministically blocking non-compliant flights before arming.
+- **Aircraft & Pilot Registries:** UIN (`IN-UIN-RJ-0421`), Remote ID status, lifetime Airframe Time-in-Service (`18.4h / 50h` maintenance lock), battery cycle counter (`43 / 300` retirement lock), Pilot RPC expiry, and shift duty-hour cap (`2.5h / 8h`).
+- **7-Point Shift Preflight Checklist, Digital Flight Logbook & Tamper-Evident SHA-256 Audit Chain.**
 
-![Automatic Mid-Flight RALP Diversion on Dock Lid Jam](assets/map_divert_ralp.png)
+![Fleet Admin Compliance and Mandatory Digital Flight Logbook](assets/map_admin_compliance.png)
 
-### 3. Strategic & Tactical 4D Airspace Deconfliction
-Close-up of the heading-aligned moving safety envelope (`dynamic-envelope`), 10 m / 20 m clearance rings, live intruder track (`Harbor UAV · 1.9 s to conflict`), predicted Closest Point of Approach (`✕`), and NFZ-checked avoidance detour & rejoin leg. Manned/ADS-B traffic uses velocity-scaled strategic lookahead (60 s well-clear buffers, smooth altitude step-down, or RALP diversion).
+### 3. Dock-First Mid-Flight Diversion (`Dock 1 Lid Jam → Powered Dock 2`)
+If `Dock 1`'s lid jams while the drone is airborne, returning to a jammed dock is catastrophic—and landing on an unpowered concrete pad strands the aircraft. SkyCrew evaluates wind vectors, 50°C density-altitude battery derating, and NFZ-safe segments to **divert first to the nearest healthy, unoccupied powered dock (`Dock 2`)** so the drone can recharge, falling back to **`Alt Pad (RALP)`** only when no alternate dock is reachable. Training drills are explicitly badged `[DRILL]`.
 
-![40 m 4D Detect-and-Avoid Safety Envelope](assets/map_daa_zoom.png)
+![Dock-First Mid-Flight Diversion to Powered Dock 2](assets/map_divert_dock_first.png)
 
-### 4. Fleet Admin & AI Agent Control Center (`Chief Pilot` / `Fleet Admin`)
-Even the admin is a human—not a DevOps debugger. In **`Fleet Admin`** mode (with role-based access for `Shift Operator`, `Chief Pilot`, and `Fleet Admin`), fleet managers put AI agents to work in plain English:
-- Toggle **AI Autonomy Guardrails** (*Auto-launch approved patrols*, *Auto-dispatch on site alarms*, *Auto-divert to Alt Pad if dock lid jams*, *Require Chief Pilot sign-off on high-risk flights*, *Auto-pause & retry on high wind*).
-- Manage **Recurring Patrol Schedules & Alarm-to-Air Rules** (*Perimeter Patrol every 2h*, *Flare Stack every 6h*, *Fence Zone 4 Alarm → Auto-Dispatch Dock 1*).
-- Run isolated **`Safety Drills`**, configure **Security/VMS Webhooks** & engineering exports (`QGC .plan`, `MAVLink`, `GeoJSON`, `ROS 2`), and inspect the **Regulator-Ready Verified Audit Chain**.
+### 4. 24/7 Industrial Security — Rotterdam Petrochemical Terminal (`EASA SORA`)
+The exact same platform adapts seamlessly to petrochemical refineries, ports, and utilities—switching site-aware quick missions (`Perimeter Patrol`, `Flare Stack Check`, `Dock 1 → Dock 2 Relay`), multi-dock map pins, unmistakable **`HOVER / RTH / DIVERT`** controls, clean airspace verification (zero fake intruders on normal patrols), Security/VMS incident triage, and print-ready **Flight & Incident Reports (PDF)**.
 
-![Fleet Admin and AI Agent Control Center](assets/map_admin_agents.png)
+![Rotterdam Petrochemical Terminal Live Operations](assets/map_satellite_overview.png)
 
-### 5. Live Headless PX4 SITL Flight on AWS ECS Fargate
-Replay of a real end-to-end autonomous flight (`85.28 m`) executed against headless PX4 SITL on AWS (`ap-south-1`).
+### 5. Strategic & Tactical 4D Airspace Deconfliction (`dynamic-envelope`)
+Close-up of the moving 40 m safety box during a `[DRILL]` intruder scenario: 10 m / 20 m clearance rings, predicted Closest Point of Approach (`✕`), and NFZ-checked avoidance detour & rejoin leg. Manned/ADS-B traffic automatically escalates to velocity-scaled 60 s strategic well-clear (`ALTITUDE_STEP_DOWN` / `DIVERT_ALTERNATE_PAD`).
+
+![40 m 4D Detect-and-Avoid Safety Envelope Close-Up](assets/map_daa_zoom.png)
+
+### 6. Live Headless PX4 SITL Flight on AWS ECS Fargate
+Replay of a real autonomous flight (`85.28 m`) executed against headless PX4 SITL on AWS (`ap-south-1`).
 
 ![SkyCrew live AWS PX4 mission demo](https://raw.githubusercontent.com/aryanhood/skycrew/main/docs/demo.gif)
 
 ---
 
-## How the Platform Works End-to-End
+## End-to-End Platform Architecture
 
 ```mermaid
 flowchart LR
-  Trig["Human / Alarm Trigger (Map Click · Patrol · Schedule · Fence Alarm)"] --> Dock["Multi-Dock Health Gate (Dock 1..3 GO / CAUTION / NO-GO)"]
-  Dock -->|"NO_GO (Lid Jam / Thermal / Link)"| Block["Deterministic Block (Never Arms)"]
-  Dock -->|"GO / CAUTION"| Plan["AI Mission Planner + Local FTS5 / Pinecone SOPs"]
-  Plan --> Safe["Deterministic Python Safety Rules (Geofence, Temp NFZs, Ceiling, Wind, Battery)"]
-  Safe -->|"BLOCKED"| Block
-  Safe -->|"HIGH Risk"| Hitl["Chief Pilot Sign-Off (RBAC + Durable SQLite 5-min Timeout)"]
-  Hitl -->|"Reject / Timeout"| Block
-  Hitl -->|"Approved"| Exec["Flight Executor (SimFlightClient / PX4 SITL MAVSDK)"]
-  Safe -->|"LOW Risk"| Exec
-  Exec <-->|"Strategic ADS-B + Tactical 4D DAA & RALP"| Daa["drone-agent (dynamic-envelope)"]
-  Exec -->|"Lid Jam / DIVERT / HOVER / RTH"| Ralp["Safe Hold, RTH, or Auto-Divert to Alt Pad (RALP)"]
-  Exec -->|"Inspection Frame"| Vlm["aerial-vlm (POST /v1/triage & /v1/analyze)"]
-  Vlm --> Out["Incident Triage + Webhooks (Slack/VMS) + Printable PDF Report + SHA-256 Audit Chain"]
-  Exec --> Out
+  Trig["Triggers (Map Click · Thermal Grid · Live Scheduler · Weather/Irradiance Retry · Alarm Webhook)"] --> Auth["Signed Session Auth & Fail-Closed RBAC (Operator / Chief Pilot / Admin)"]
+  Auth --> Legal["Regulatory Gate (DGCA DigitalSky PA · FAA Part 108 · EASA SORA · UIN · RPC · TIS/Cycles)"]
+  Legal -->|"Non-Compliant"| Block["Deterministic Block (Never Arms)"]
+  Legal --> Dock["Harsh-Env Multi-Dock Gate (45°C Cap · HVAC Lockout · PM10 Dust · Wind/Lightning · >=600 W/m² IEC 62446-3 · Occupancy Lock)"]
+  Dock -->|"NO_GO / Dust / Heat"| Block
+  Dock -->|"Irradiance < 600 / High Wind"| Retry["Auto-Retry Queue (Resumes When Clear)"]
+  Dock -->|"GO"| Plan["Mission Planner (Lawnmower Grid / Relay / Local FTS5 SOPs / Pinecone)"]
+  Plan --> Safe["Deterministic Python Safety & Chief Pilot HITL"]
+  Safe -->|"BLOCKED / Timeout"| Block
+  Safe -->|"Cleared"| Exec["Flight Executor (SimFlightClient / PX4 MAVSDK + Multi-Battery Checkpointing)"]
+  Exec <-->|"Strategic ADS-B + Tactical DAA + Dock-First RALP + Fleet Deconfliction"| Daa["drone-agent (dynamic-envelope)"]
+  Exec -->|"Survey Frames"| Vlm["aerial-vlm (/v1/triage/solar · /v1/triage/refinery · /v1/triage/batch · /v1/analyze)"]
+  Vlm --> Out["CMMS Work Orders (SAP PM/ServiceNow) · DJI WPML .kmz · PDF Report · Digital Logbook · SHA-256 Audit"]
 ```
 
 ---
 
-## Modular Architecture & Verified Engineering Results
+## Modular Repositories & Verified Engineering Results
 
-Every component is cleanly separated with zero duplicate UIs, verified independently in GitHub Actions CI, and pinned into the flagship `skycrew-ai` product via immutable GitHub archive URLs:
+Each repository has a single clean responsibility, zero duplicate UIs, independent GitHub Actions CI, and immutable tarball pinning into the flagship `skycrew-ai` product:
 
-| Repository | Product Role | Automated Tests & CI | Measured Results |
+| Repository | Role in Final Product | Automated Tests & CI | Measured Results |
 |---|---|---|---|
-| **[`aryanhood/skycrew-ai`](https://github.com/aryanhood/skycrew-ai)** | **Flagship Unified Platform:** Human-first Satellite Live Ops + Fleet Admin UI, Multi-Dock Fleet Health, Map Dispatch, `HOVER / RTH / DIVERT`, RALP Auto-Divert, Patrol Schedules, Alarm Auto-Dispatch, RBAC, Incident Triage, Webhooks, Printable PDF Reports, Multi-Stage Docker & AWS Terraform | **37/37 pytest pass**, **0 Ruff errors**, Vite/TS build pass, GitHub Actions CI | **98.0% end-to-end accuracy** on frozen 50-mission `testset_v1` (`0` armed violations), **50/50** persisted & traced, **98.89%** SOP Hit@4, **96.67%** cited |
-| **[`aryanhood/skycrew`](https://github.com/aryanhood/skycrew)** | **Headless Flight, Safety & PX4 Core Engine:** Deterministic safety rules, MAVSDK PX4 SITL with DAA Hold+Resume, zero-latency local SQLite FTS5 SOP store (`SOP_STORE_BACKEND=local`) + Pinecone option, `RemoteAerialVlmClient`, SQLite/Audit Ledger, QGC/MAVLink/GeoJSON/ROS 2 Exporters, AWS ECS Fargate | **83/83 pytest pass**, **0 Ruff errors**, Docker build check, GitHub Actions CI | **85.28 m** live AWS PX4 SITL flight, **98.9%** local FTS5 Recall@5 (`0.149 ms/query`, zero network), **96.0%** RAG eval on 100 queries |
-| **[`aryanhood/drone-agent`](https://github.com/aryanhood/drone-agent)** (`dynamic-envelope`) | **4D Airspace Deconfliction & RALP Diversion Engine:** Velocity-scaled strategic ADS-B well-clear (60 s lookahead, `ALTITUDE_STEP_DOWN`, `DIVERT_ALTERNATE_PAD`), tactical segment-checked NFZ/ceiling detouring & rejoin validation, wind-aware `select_alternate_landing_pad`, hardened DJI Cloud API OSD ingestion | **40/40 pytest pass**, **0 Ruff errors**, `ruff format` pass, Python 3.11 & 3.12 CI | **100 evaluations in 17.69 ms (~5,653 Hz)**; validates full cruise + descent segments against perimeter, NFZs, wind limits, and battery reserve |
-| **[`aryanhood/aerial-vlm`](https://github.com/aryanhood/aerial-vlm)** | **Industrial Aerial Triage & Vision Service:** Fine-tuned `Qwen2-VL-2B-Instruct` (4-bit QLoRA on VisDrone) serving hardened `POST /v1/triage` (zone severity + patrol-over-patrol change summaries) and `POST /v1/analyze` (strict JSON) with `Dockerfile` | **29/29 CPU tests pass** (`1` torch-only skipped on CPU), **0 Ruff errors**, Python 3.11 & 3.12 CI | **100.00% valid strict JSON** across 36 VisDrone frames (up from `8.33%` base), **40.03 total MAE** (`4.90 s/img`), **-51.7% T4 VRAM** (`4405.0 → 2126.3 MB`) |
+| **[`aryanhood/skycrew-ai`](https://github.com/aryanhood/skycrew-ai)** | **Flagship Unified Platform:** Human-first Multi-Industry Live Ops + Fleet Admin UI, HMAC PIN Auth & Fail-Closed RBAC, DGCA/FAA/EASA Compliance & Digital Logbook, Harsh-Env 3-Dock Fleet + IEC 62446-3 Gate, Live Scheduler & Retry Worker, Dock-First Diversion, Relay, Thermal Grid + Multi-Battery Resume, CMMS & PDF Reports, Multi-Stage Docker & AWS Terraform | **44/44 pytest pass**, **0 Ruff errors**, Vite/TS build pass, GitHub Actions CI | **98.0% end-to-end accuracy** on frozen 50-mission `testset_v1` (`0` armed violations), **50/50** persisted & traced, **98.89%** SOP Hit@4, **96.67%** cited |
+| **[`aryanhood/skycrew`](https://github.com/aryanhood/skycrew)** | **Headless Flight, Safety & PX4 Core Engine:** DJI WPML 1.0.2 `.kmz` + QGC/MAVLink/GeoJSON/ROS 2 exporters, deterministic Lawnmower Thermal Grid & Corridor generator (`2.22 cm/px` GSD), multi-battery splitting, 5 unified site presets (incl. 2.4 km² Bhadla Solar), local SQLite FTS5 SOP store + Pinecone, MAVSDK PX4 (`goto_location`, `TAKE_PHOTO`, DAA Hold+Resume) | **93/93 pytest pass**, **0 Ruff errors**, Docker build check, GitHub Actions CI | **85.28 m** live AWS PX4 SITL flight, **98.9%** local FTS5 Recall@5 (`0.149 ms/query`, zero network), **96.0%** RAG eval on 100 queries |
+| **[`aryanhood/drone-agent`](https://github.com/aryanhood/drone-agent)** (`dynamic-envelope`) | **4D Airspace Deconfliction & Dock-First RALP Engine:** Dock-first diversion priority (powered dock before unpowered RALP), wind-vector + 50°C desert density-altitude battery derating, exact polygon-edge perimeter checks, velocity-scaled 60 s ADS-B strategic well-clear, multi-drone fleet deconfliction (`SOP-050`), DJI Cloud OSD parser | **52/52 pytest pass**, **0 Ruff errors**, `ruff format` pass, Python 3.11 & 3.12 CI | **100 evaluations in 17.69 ms (~5,653 Hz)**; zero concave perimeter clipping; wind & desert heat battery derating |
+| **[`aryanhood/aerial-vlm`](https://github.com/aryanhood/aerial-vlm)** | **Multi-Domain Industrial Triage & Vision Service:** Fine-tuned `Qwen2-VL-2B-Instruct` (4-bit QLoRA) + deterministic IEC TS 62446-3 solar thermal triage (distinguishing dust soiling from hot-cell / bypass-diode / string / inverter faults), refinery triage, 50-frame `/v1/triage/batch` deduplication, CMMS work-order payloads, & `/v1/analyze` | **41/41 CPU tests pass** (`1` torch-only skipped on CPU), **0 Ruff errors**, Python 3.11 & 3.12 CI | **100.00% valid strict JSON** across 36 VisDrone frames (up from `8.33%` base), **40.03 total MAE**, **-51.7% T4 VRAM** (`4405.0 → 2126.3 MB`) |
 
-*(Total verified automated tests across all four codebases: **189 passing tests**, **0 lint errors**, **4/4 green GitHub Actions CI pipelines**.)*
+*(Total verified automated tests across all four codebases: **230 passing tests**, **0 lint errors**, **4/4 green GitHub Actions CI pipelines**.)*
 
 ---
 
@@ -93,7 +92,7 @@ cp .env.example .env
 # Full-stack Live Ops + Fleet Admin UI on http://127.0.0.1:8000 with PX4 SITL
 docker compose up -d --build
 
-# Optional: include the AerialVLM /v1/triage & /v1/analyze container on :8001
+# Optional: also start the local AerialVLM container on :8001
 docker compose --profile vlm up -d --build
 ```
 
@@ -106,7 +105,7 @@ py -3.12 -m venv .venv
 
 # Frontend (second terminal)
 cd frontend && npm ci && npm run dev
-# Open http://localhost:5173
+# Open http://localhost:5173 (Demo PINs: Operator 1100 · Chief Pilot 4421 · Fleet Admin 9901)
 ```
 
 ### AWS ECS Fargate Deployment (`ap-south-1`)
@@ -120,17 +119,16 @@ terraform -chdir=infra/aws destroy
 
 ---
 
-## Honest Scope & Engineering Boundaries
+## Honest Scope & Field Boundaries
 
-- **Simulation only:** Flights execute in `SimFlightClient` or headless PX4 SITL (`px4io/px4-sitl:v1.18.0`); no live physical drone or physical dock actuator is controlled.
-- **Vision mode & detector tradeoff:** In production industrial sites, fast edge detectors (YOLO/RT-DETR) handle 30 FPS object localization while VLMs provide semantic triage and patrol-over-patrol change summaries. Without a live GPU server (`VISION_PROVIDER=remote` + `AERIAL_VLM_URL`), offline triage uses real `aerial-vlm` benchmark samples and explicitly surfaces dense-crowd under-counting caveats.
-- **Simulated external feeds:** Intruder tracks, dock telemetry faults, and perimeter alarm triggers are driven via API/drill workflows rather than live ADS-B receivers or physical VMS hardware.
-- **Lightweight local role switching:** `Shift Operator`, `Chief Pilot`, and `Fleet Admin` RBAC headers demonstrate role-gated governance and signed audit trails; production deployment pairs this with enterprise SSO/OIDC (Okta/Azure AD).
+- **Simulation & software-in-the-loop:** Flights execute in `SimFlightClient` or headless PX4 SITL (`px4io/px4-sitl:v1.18.0`); live DJI Dock 2/3 MQTT hardware actuation is represented via DJI WPML `.kmz` mission export and DJI Cloud OSD ingestion rather than commanding a physical aircraft.
+- **Regulatory & external feeds:** DGCA DigitalSky PA references, FAA LAANC/Part 108 permits, EASA SORA clearances, pyranometer irradiance, and dust PM10 telemetry are modeled and enforced deterministically in SQLite/API so real field workflows can be tested end-to-end; production deployment connects those interfaces to live DigitalSky/USSP APIs, weather stations, and enterprise OIDC/SSO.
+- **Vision architecture honesty:** In production deployments, fast edge detectors (YOLO/RT-DETR) and radiometric R-JPEG thermal SDKs extract per-cell temperatures and bounding boxes at high FPS, while VLMs provide semantic triage and patrol-over-patrol summaries. Offline demo runs use real measured `aerial-vlm` benchmark samples and explicitly flag compliance/lighting caveats.
 
 ---
 
 ## Tech Stack
 
-`Python 3.12` · `FastAPI` · `React 19` · `TypeScript` · `Vite` · `Leaflet (Esri World Imagery)` · `LangGraph` · `Gemini API` · `Qwen2-VL-2B (QLoRA / PEFT / bitsandbytes)` · `PyTorch` · `SQLite FTS5 & SHA-256 Audit Ledger` · `Pinecone` · `MAVSDK` · `PX4 SITL` · `LangSmith` · `Pydantic v2` · `Docker` · `Terraform` · `AWS ECS Fargate` · `GitHub Actions`
+`Python 3.12` · `FastAPI` · `React 19` · `TypeScript` · `Vite` · `Leaflet (Esri World Imagery)` · `LangGraph` · `Gemini API` · `Qwen2-VL-2B (QLoRA / PEFT / bitsandbytes)` · `PyTorch` · `SQLite WAL + FTS5 + SHA-256 Audit Chain` · `Pinecone` · `DJI WPML .kmz` · `MAVSDK` · `PX4 SITL` · `LangSmith` · `Pydantic v2` · `Docker` · `Terraform` · `AWS ECS Fargate` · `GitHub Actions`
 
 Author: **Aryan Hood** · [GitHub](https://github.com/aryanhood) · [LinkedIn](https://www.linkedin.com/in/aryanhood/)

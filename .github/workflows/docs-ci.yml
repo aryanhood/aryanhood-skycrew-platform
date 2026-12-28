@@ -1,0 +1,57 @@
+name: Docs & Asset Hygiene
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify-docs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Verify local links and check for duplicate assets
+        run: |
+          python - <<'PY'
+          import hashlib
+          import pathlib
+          import re
+          import sys
+
+          root = pathlib.Path(".")
+          readme = (root / "README.md").read_text(encoding="utf-8")
+
+          # 1. Verify all relative markdown links/images exist on disk
+          missing = []
+          for match in re.finditer(r"!?\[[^\]]*\]\(([^)]+)\)", readme):
+              target = match.group(1).strip()
+              if target.startswith(("http://", "https://", "#", "mailto:")):
+                  continue
+              path = (root / target.split("#", 1)[0]).resolve()
+              if not path.exists():
+                  missing.append(target)
+
+          if missing:
+              print(f"Missing local README targets: {missing}", file=sys.stderr)
+              sys.exit(1)
+
+          # 2. Check for byte-identical duplicate assets
+          seen: dict[str, str] = {}
+          dups = []
+          for asset in sorted((root / "assets").glob("*")):
+              if asset.is_file():
+                  digest = hashlib.sha256(asset.read_bytes()).hexdigest()
+                  if digest in seen:
+                      dups.append((str(asset), seen[digest]))
+                  else:
+                      seen[digest] = str(asset)
+
+          if dups:
+              print(f"Duplicate assets detected: {dups}", file=sys.stderr)
+              sys.exit(1)
+
+          print(f"Docs check passed: all local links valid, {len(seen)} unique assets.")
+          PY

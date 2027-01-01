@@ -24,10 +24,14 @@ jobs:
           root = pathlib.Path(".")
           readme = (root / "README.md").read_text(encoding="utf-8")
 
-          # 1. Verify all relative markdown links/images exist on disk
+          # 1. Verify all relative markdown links/images and HTML <img src> tags exist on disk
+          targets = [m.group(1).strip() for m in re.finditer(r"!?\[[^\]]*\]\(([^)]+)\)", readme)]
+          targets += [
+              m.group(1).strip()
+              for m in re.finditer(r'<img[^>]+src=["\']([^"\']+)["\']', readme, re.IGNORECASE)
+          ]
           missing = []
-          for match in re.finditer(r"!?\[[^\]]*\]\(([^)]+)\)", readme):
-              target = match.group(1).strip()
+          for target in targets:
               if target.startswith(("http://", "https://", "#", "mailto:")):
                   continue
               path = (root / target.split("#", 1)[0]).resolve()

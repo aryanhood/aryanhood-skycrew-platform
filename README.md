@@ -26,7 +26,7 @@ Solar parks, refineries and ports need daily inspection. Manual drone flights ar
 
 <p>
   <img src="assets/map_admin_compliance.png" width="49%" alt="Compliance and logbook" />
-  <img src="https://raw.githubusercontent.com/aryanhood/skycrew/main/docs/demo.gif" width="49%" alt="PX4 flight" />
+  <img src="assets/map_satellite_overview.png" width="49%" alt="Security incident triage" />
 </p>
 
 ## Key Outcomes
